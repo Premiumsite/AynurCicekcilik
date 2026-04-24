@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aynur Çiçekçilik | Premium Çiçek Siparişi</title>
+  <meta name="description" content="Aynur Çiçekçilik ile özel günleriniz için taze buketler, orkide, gül aranjmanları ve kişiye özel premium çiçek tasarımları. WhatsApp üzerinden hızlı sipariş." />
+  <meta name="theme-color" content="#fff3f8" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --rose:#e75d88;
+      --rose2:#ff9fbd;
+      --wine:#642039;
+      --dark:#25121a;
+      --cream:#fff9f3;
+      --pink:#fff0f6;
+      --gold:#c79556;
+      --muted:#75636a;
+      --glass:rgba(255,255,255,.66);
+      --line:rgba(100,32,57,.13);
+      --shadow:0 24px 80px rgba(111,30,65,.16);
+      --soft: cubic-bezier(.2,.8,.2,1);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,system-ui,sans-serif;
+      color:var(--dark);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(255,159,189,.38), transparent 28%),
+        radial-gradient(circle at 90% 3%, rgba(199,149,86,.25), transparent 26%),
+        linear-gradient(140deg,#fffaf5 0%,#fff0f6 46%,#fff8fb 100%);
+      overflow-x:hidden;
+    }
+
+    body:before{
+      content:"";
+      position:fixed;inset:0;z-index:-4;
+      background-image:
+        linear-gradient(rgba(100,32,57,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(100,32,57,.035) 1px, transparent 1px);
+      background-size:54px 54px;
+      mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),rgba(0,0,0,.18));
+    }
+
+    .aurora{
+      position:fixed;inset:-20%;z-index:-5;filter:blur(55px);opacity:.82;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(255,105,160,.42), transparent 28%),
+        radial-gradient(circle at 78% 20%, rgba(255,205,130,.32), transparent 30%),
+        radial-gradient(circle at 55% 85%, rgba(255,145,190,.30), transparent 32%);
+      animation:aurora 14s ease-in-out infinite alternate;
+    }
+    @keyframes aurora{to{transform:translate3d(3%, -2%,0) scale(1.08) rotate(4deg)}}
+
+    .petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+    .petal{
+      position:absolute;top:-12vh;width:14px;height:21px;border-radius:80% 20% 70% 30%;
+      background:linear-gradient(135deg,rgba(255,133,178,.92),rgba(255,219,230,.88));
+      box-shadow:0 8px 24px rgba(231,93,136,.24);
+      animation:fall linear infinite;
+      opacity:.72;
+    }
+    .petal:nth-child(1){left:4%;animation-duration:17s;animation-delay:-3s;transform:scale(.8)}
+    .petal:nth-child(2){left:13%;animation-duration:21s;animation-delay:-10s;transform:scale(1.1)}
+    .petal:nth-child(3){left:25%;animation-duration:16s;animation-delay:-7s;transform:scale(.7)}
+    .petal:nth-child(4){left:37%;animation-duration:24s;animation-delay:-13s;transform:scale(1.25)}
+    .petal:nth-child(5){left:48%;animation-duration:19s;animation-delay:-5s;transform:scale(.9)}
+    .petal:nth-child(6){left:60%;animation-duration:23s;animation-delay:-16s;transform:scale(1.15)}
+    .petal:nth-child(7){left:72%;animation-duration:18s;animation-delay:-8s;transform:scale(.75)}
+    .petal:nth-child(8){left:84%;animation-duration:25s;animation-delay:-12s;transform:scale(1.05)}
+    .petal:nth-child(9){left:94%;animation-duration:20s;animation-delay:-4s;transform:scale(.85)}
+    @keyframes fall{
+      0%{translate:0 -10vh;rotate:0deg}
+      50%{translate:42px 55vh;rotate:180deg}
+      100%{translate:-32px 112vh;rotate:360deg}
+    }
+
+    .wrap{width:min(1180px,calc(100% - 36px));margin:auto}
+
+    .nav{
+      position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1180px,calc(100% - 28px));
+      z-index:50;display:flex;align-items:center;justify-content:space-between;gap:18px;
+      padding:12px 14px 12px 20px;border:1px solid var(--line);border-radius:999px;
+      background:rgba(255,255,255,.64);backdrop-filter:blur(18px);box-shadow:0 18px 50px rgba(100,32,57,.10);
+      transition:.45s var(--soft);
+    }
+    .nav.hide{transform:translate(-50%,-88px);opacity:.3}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--wine);letter-spacing:.02em;white-space:nowrap}
+    .brand span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--rose),var(--rose2));color:white;box-shadow:0 10px 28px rgba(231,93,136,.34)}
+    .links{display:flex;gap:6px;align-items:center}
+    .links a{color:var(--wine);text-decoration:none;font-size:13px;font-weight:700;padding:10px 13px;border-radius:999px;transition:.25s}
+    .links a:hover{background:rgba(231,93,136,.10)}
+
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;border:0;cursor:pointer;
+      padding:14px 20px;border-radius:999px;font-weight:800;font-size:14px;color:white;
+      background:linear-gradient(135deg,var(--wine),var(--rose));box-shadow:0 18px 40px rgba(231,93,136,.26);
+      transition:.32s var(--soft);position:relative;overflow:hidden;
+    }
+    .btn:before{content:"";position:absolute;inset:-1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.46),transparent);transform:translateX(-120%);transition:.65s}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 26px 60px rgba(231,93,136,.36)}
+    .btn:hover:before{transform:translateX(120%)}
+    .btn.light{background:rgba(255,255,255,.78);color:var(--wine);border:1px solid var(--line);box-shadow:0 18px 40px rgba(100,32,57,.10)}
+    .btn.gold{background:linear-gradient(135deg,#b97937,#e8bd78);color:#2a1307}
+
+    header.hero{min-height:100svh;display:grid;place-items:center;padding:128px 0 76px;position:relative}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.58);color:var(--wine);font-weight:800;font-size:13px;box-shadow:0 14px 35px rgba(100,32,57,.07)}
+    h1{font-family:"Cormorant Garamond",serif;font-size:clamp(58px,8vw,116px);line-height:.86;letter-spacing:-.055em;margin:22px 0;color:var(--wine)}
+    .gradient-text{background:linear-gradient(110deg,#4c1428,#e75d88,#b97937,#4c1428);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+    @keyframes shine{to{background-position:220% center}}
+    .lead{font-size:clamp(17px,2vw,21px);line-height:1.72;color:#6e4d59;max-width:640px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .hero-badges{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px;max-width:680px}
+    .badge{padding:16px 15px;border-radius:24px;background:rgba(255,255,255,.62);border:1px solid var(--line);box-shadow:0 18px 55px rgba(100,32,57,.08);backdrop-filter:blur(16px)}
+    .badge b{display:block;color:var(--wine);font-size:20px}.badge small{color:var(--muted);font-weight:700}
+
+    .hero-card{position:relative;min-height:610px;border-radius:46px;overflow:hidden;border:1px solid rgba(255,255,255,.65);box-shadow:var(--shadow);background:#fff}
+    .hero-card img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transform:scale(1.03);filter:saturate(1.07) contrast(1.02)}
+    .hero-card:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(37,18,26,.72),transparent 52%,rgba(255,255,255,.16))}
+    .floating-card{position:absolute;z-index:3;left:24px;right:24px;bottom:24px;padding:24px;border-radius:30px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:0 26px 70px rgba(0,0,0,.18)}
+    .floating-card h3{font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--wine);line-height:1}.floating-card p{margin-top:8px;color:#6b4a55;line-height:1.55;font-weight:600}
+    .flower-orbit{position:absolute;z-index:4;width:138px;height:138px;border-radius:50%;right:-18px;top:64px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(10px);display:grid;place-items:center;box-shadow:0 20px 60px rgba(231,93,136,.22);animation:float 5s ease-in-out infinite}
+    .flower-orbit:before{content:"✿";font-size:70px;color:var(--rose);filter:drop-shadow(0 10px 22px rgba(231,93,136,.24));animation:spin 12s linear infinite}
+    @keyframes float{50%{transform:translateY(-16px)}}
+    @keyframes spin{to{rotate:360deg}}
+
+    section{padding:92px 0;position:relative}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:34px}
+    .section-head h2{font-family:"Cormorant Garamond",serif;font-size:clamp(42px,5.5vw,76px);line-height:.93;color:var(--wine);letter-spacing:-.04em}
+    .section-head p{max-width:470px;color:var(--muted);line-height:1.75;font-weight:600}
+    .divider{height:1px;background:linear-gradient(90deg,transparent,var(--rose),var(--gold),transparent);opacity:.45;margin:18px 0 0}
+
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .product{background:rgba(255,255,255,.68);border:1px solid var(--line);border-radius:32px;overflow:hidden;box-shadow:0 18px 60px rgba(100,32,57,.08);transition:.42s var(--soft);position:relative}
+    .product:hover{transform:translateY(-9px);box-shadow:0 32px 90px rgba(231,93,136,.18)}
+    .product .pic{height:250px;overflow:hidden;position:relative;background:#ffe7ef}
+    .product .pic img{width:100%;height:100%;object-fit:cover;transition:.7s var(--soft)}
+    .product:hover .pic img{transform:scale(1.08)}
+    .tag{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.76);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.75);border-radius:999px;padding:8px 11px;color:var(--wine);font-size:12px;font-weight:900}
+    .product .body{padding:19px}.product h3{font-size:18px;color:var(--wine);margin-bottom:8px}.product p{color:var(--muted);font-size:14px;line-height:1.55;min-height:44px}.price{display:flex;align-items:center;justify-content:space-between;margin-top:16px;color:var(--wine);font-weight:900;font-size:20px}.mini{padding:10px 13px;font-size:12px}
+
+    .trust{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+    .trust-card{padding:28px;border-radius:34px;background:rgba(255,255,255,.62);border:1px solid var(--line);box-shadow:0 20px 65px rgba(100,32,57,.08);transition:.35s var(--soft)}
+    .trust-card:hover{transform:translateY(-6px)}
+    .icon{width:48px;height:48px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(231,93,136,.18),rgba(199,149,86,.18));color:var(--wine);font-size:23px;margin-bottom:18px}.trust-card h3{font-size:21px;color:var(--wine);margin-bottom:10px}.trust-card p{line-height:1.7;color:var(--muted);font-weight:600}
+
+    .gallery{display:grid;grid-template-columns:1.1fr .9fr 1fr;grid-auto-rows:210px;gap:16px}
+    .gallery figure{border-radius:32px;overflow:hidden;box-shadow:0 20px 70px rgba(100,32,57,.10);border:1px solid rgba(255,255,255,.7);position:relative;background:#fff}
+    .gallery figure:nth-child(1){grid-row:span 2}.gallery figure:nth-child(4){grid-column:span 2}
+    .gallery img{width:100%;height:100%;object-fit:cover;transition:.65s var(--soft)}
+    .gallery figure:hover img{transform:scale(1.06)}
+
+    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.review{padding:28px;border-radius:34px;background:rgba(255,255,255,.68);border:1px solid var(--line);box-shadow:0 20px 65px rgba(100,32,57,.08)}.stars{color:#d99545;font-weight:900;letter-spacing:2px;margin-bottom:14px}.review p{color:#5f4650;line-height:1.75;font-weight:600}.review b{display:block;margin-top:18px;color:var(--wine)}
+
+    .cta{padding:54px;border-radius:46px;overflow:hidden;background:linear-gradient(135deg,#4b1528,#8d2f54 48%,#e9749d);color:white;box-shadow:0 35px 100px rgba(100,32,57,.26);position:relative}
+    .cta:before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle,rgba(255,255,255,.24),transparent 34%);animation:ctaGlow 8s ease-in-out infinite alternate}.cta>*{position:relative}.cta h2{font-family:"Cormorant Garamond",serif;font-size:clamp(43px,6vw,78px);line-height:.95;letter-spacing:-.04em}.cta p{margin-top:16px;max-width:690px;line-height:1.8;color:rgba(255,255,255,.84);font-weight:600}.cta .hero-actions{margin-top:26px}.cta .btn.light{background:white;color:var(--wine)}
+    @keyframes ctaGlow{to{transform:translate(10%,-6%) rotate(12deg)}}
+
+    .contact{display:grid;grid-template-columns:.95fr 1.05fr;gap:22px;align-items:stretch}.contact-card{padding:32px;border-radius:38px;background:rgba(255,255,255,.68);border:1px solid var(--line);box-shadow:0 20px 65px rgba(100,32,57,.08)}.contact-card h3{font-family:"Cormorant Garamond",serif;font-size:42px;color:var(--wine);line-height:1}.info{display:grid;gap:12px;margin-top:22px}.info a,.info div{padding:15px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.55);color:var(--wine);font-weight:800;text-decoration:none}.map{border:0;width:100%;height:100%;min-height:390px;border-radius:38px;box-shadow:0 20px 65px rgba(100,32,57,.08);filter:saturate(1.05)}
+
+    footer{padding:36px 0 88px;color:var(--muted);font-weight:600}.foot{display:flex;justify-content:space-between;gap:18px;align-items:center;border-top:1px solid var(--line);padding-top:22px}.foot b{color:var(--wine)}
+    .sticky{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:10px}.sticky a{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:white;font-weight:900;background:linear-gradient(135deg,#19b861,#0d8e48);box-shadow:0 18px 42px rgba(17,162,83,.32);transition:.25s}.sticky a.call{background:linear-gradient(135deg,var(--wine),var(--rose))}.sticky a:hover{transform:translateY(-4px) scale(1.04)}
+
+    .reveal{opacity:0;transform:translateY(26px);transition:1s var(--soft)}.reveal.show{opacity:1;transform:none}
+
+    @media(max-width:980px){
+      .links{display:none}.hero-grid,.contact{grid-template-columns:1fr}.hero-card{min-height:520px}.products{grid-template-columns:repeat(2,1fr)}.trust,.reviews{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:190px}.gallery figure:nth-child(4){grid-column:auto}.section-head{display:block}.section-head p{margin-top:14px}.hero-badges{grid-template-columns:1fr 1fr 1fr}.map{height:360px}.flower-orbit{right:10px;top:42px;width:104px;height:104px}.flower-orbit:before{font-size:54px}
+    }
+    @media(max-width:640px){
+      .wrap{width:min(100% - 24px,1180px)}.nav{top:10px;width:calc(100% - 20px);padding:10px 10px 10px 14px}.brand{font-size:14px}.nav .btn{padding:11px 13px;font-size:12px}header.hero{padding-top:102px}.hero-badges{grid-template-columns:1fr}.hero-actions .btn{width:100%}.products{grid-template-columns:1fr}.product .pic{height:285px}.gallery{grid-template-columns:1fr;grid-auto-rows:240px}.gallery figure:nth-child(1){grid-row:auto}.cta{padding:34px 22px;border-radius:34px}.foot{display:block}.foot p{margin-top:10px}.sticky{right:12px;bottom:12px}.sticky a{width:52px;height:52px}.hero-card{min-height:470px;border-radius:34px}section{padding:68px 0}h1{font-size:62px}.lead{font-size:16px}.floating-card{left:14px;right:14px;bottom:14px;padding:20px;border-radius:25px}
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora"></div>
+  <div class="petals" aria-hidden="true">
+    <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+  </div>
+
+  <nav class="nav" id="nav">
+    <a class="brand" href="#home"><span>✿</span>Aynur Çiçekçilik</a>
+    <div class="links">
+      <a href="#urunler">Ürünler</a>
+      <a href="#guven">Neden Biz</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#iletisim">İletişim</a>
+    </div>
+    <a class="btn" href="https://wa.me/905330287038?text=Merhaba%20Aynur%20%C3%87i%C3%A7ek%C3%A7ilik%20%C3%BCzerinden%20%C3%A7i%C3%A7ek%20sipari%C5%9Fi%20vermek%20istiyorum" target="_blank" rel="noopener">WhatsApp Sipariş</a>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <div class="eyebrow">Taze çiçekler  özel tasarım buketler  hızlı sipariş</div>
+        <h1><span class="gradient-text">Aynur</span><br>Çiçekçilik</h1>
+        <p class="lead">Sevdiklerinize zarif bir sürpriz göndermek için özel buketler orkide aranjmanları gül tasarımları ve isteğe göre hazırlanan premium çiçekler</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://wa.me/905330287038?text=Merhaba%20%C3%A7i%C3%A7ek%20sipari%C5%9Fi%20vermek%20istiyorum%20yard%C4%B1mc%C4%B1%20olur%20musunuz" target="_blank" rel="noopener">Hemen Sipariş Ver</a>
+          <a class="btn light" href="tel:+905330287038">Hemen Ara</a>
+          <a class="btn gold" href="#urunler">Buketleri İncele</a>
+        </div>
+        <div class="hero-badges">
+          <div class="badge"><b>Aynı gün</b><small>hızlı hazırlık</small></div>
+          <div class="badge"><b>Taze</b><small>çiçek seçimi</small></div>
+          <div class="badge"><b>Özel</b><small>not kartı seçeneği</small></div>
+        </div>
+      </div>
+
+      <div class="hero-card reveal">
+        <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=1300&q=85" alt="Premium pembe çiçek buketi">
+        <div class="flower-orbit"></div>
+        <div class="floating-card">
+          <h3>Bugüne özel zarif buketler</h3>
+          <p>Doğum günü sevgiliye sürpriz anneler günü geçmiş olsun ve özel günler için göz alıcı tasarımlar</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="urunler">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <h2>En çok istenen<br>buketler</h2>
+          <div class="divider"></div>
+        </div>
+        <p>Fiyatlar örnek başlangıç fiyatıdır net tasarım çiçek adedi ve teslimat detayına göre WhatsApp üzerinden hızlıca netleşir</p>
+      </div>
+      <div class="products">
+        <article class="product reveal">
+          <div class="pic"><span class="tag">Romantik</span><img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=900&q=82" alt="Gül buketi"></div>
+          <div class="body"><h3>Gül Buketi</h3><p>Sevgiliye özel kırmızı ve pembe tonlarda zarif gül buketi</p><div class="price"><span>₺350+</span><a class="btn mini" href="https://wa.me/905330287038?text=Merhaba%20g%C3%BCl%20buketi%20sipari%C5%9Fi%20vermek%20istiyorum" target="_blank">Sipariş</a></div></div>
+        </article>
+        <article class="product reveal">
+          <div class="pic"><span class="tag">Zarif</span><img src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=900&q=82" alt="Papatya buketi"></div>
+          <div class="body"><h3>Papatya Buketi</h3><p>Sade doğal ve içten bir sürpriz için günlük taze papatyalar</p><div class="price"><span>₺250+</span><a class="btn mini" href="https://wa.me/905330287038?text=Merhaba%20papatya%20buketi%20sipari%C5%9Fi%20vermek%20istiyorum" target="_blank">Sipariş</a></div></div>
+        </article>
+        <article class="product reveal">
+          <div class="pic"><span class="tag">Premium</span><img src="https://images.unsplash.com/photo-1455659817273-f96807779a8a?auto=format&fit=crop&w=900&q=82" alt="Orkide"></div>
+          <div class="body"><h3>Orkide</h3><p>Şık görünümüyle ev ofis açılış ve özel kutlamalara premium dokunuş</p><div class="price"><span>₺600+</span><a class="btn mini" href="https://wa.me/905330287038?text=Merhaba%20orkide%20sipari%C5%9Fi%20vermek%20istiyorum" target="_blank">Sipariş</a></div></div>
+        </article>
+        <article class="product reveal">
+          <div class="pic"><span class="tag">VIP</span><img src="https://images.unsplash.com/photo-1559563362-c667ba5f5480?auto=format&fit=crop&w=900&q=82" alt="Özel tasarım aranjman"></div>
+          <div class="body"><h3>Özel Tasarım</h3><p>Renk zevkinize ve bütçenize göre hazırlanan gösterişli aranjman</p><div class="price"><span>₺1000+</span><a class="btn mini" href="https://wa.me/905330287038?text=Merhaba%20VIP%20%C3%B6zel%20tasar%C4%B1m%20%C3%A7i%C3%A7ek%20sipari%C5%9Fi%20vermek%20istiyorum" target="_blank">Sipariş</a></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="guven">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><h2>Sadece çiçek değil<br>güzel bir an</h2><div class="divider"></div></div>
+        <p>Siteyi özellikle WhatsApp siparişi kolay olsun müşteri hızlı karar versin ve her ürün direkt satışa bağlansın diye kurduk</p>
+      </div>
+      <div class="trust">
+        <div class="trust-card reveal"><div class="icon">✦</div><h3>Taze çiçek seçimi</h3><p>Her bukette canlı renk dengesi taze görünüm ve özenli sunum hedeflenir</p></div>
+        <div class="trust-card reveal"><div class="icon">☏</div><h3>Hızlı WhatsApp sipariş</h3><p>Müşteri ürün seçer tek tuşla WhatsApp üzerinden sipariş konuşmasını başlatır</p></div>
+        <div class="trust-card reveal"><div class="icon">✉</div><h3>Özel not kartı</h3><p>Sevgiliye anneye arkadaşa ya da kutlamaya göre kişisel mesaj eklenebilir</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeri">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><h2>Çiçeklerin<br>premium vitrini</h2><div class="divider"></div></div>
+        <p>Buraya gerçek ürün fotoğrafları eklendiğinde site tam satış vitrini gibi çalışır</p>
+      </div>
+      <div class="gallery">
+        <figure class="reveal"><img src="https://images.unsplash.com/photo-1487070183336-b863922373d4?auto=format&fit=crop&w=900&q=82" alt="Çiçek aranjmanı"></figure>
+        <figure class="reveal"><img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=900&q=82" alt="Pembe çiçekler"></figure>
+        <figure class="reveal"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=82" alt="Renkli çiçekler"></figure>
+        <figure class="reveal"><img src="https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=1200&q=82" alt="Buket hazırlığı"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="reviews">
+        <div class="review reveal"><div class="stars">★★★★★</div><p>Çiçek çok zarif hazırlanmıştı not kartı da çok şık duruyordu</p><b>Müşteri yorumu</b></div>
+        <div class="review reveal"><div class="stars">★★★★★</div><p>WhatsApp üzerinden hızlıca sipariş verdim çok yardımcı oldular</p><b>Müşteri yorumu</b></div>
+        <div class="review reveal"><div class="stars">★★★★★</div><p>Özel gün için hazırlanan buket fotoğraftakinden daha güzeldi</p><b>Müşteri yorumu</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta reveal">
+        <h2>Sevdiklerinize bugün<br>çiçek gönderin</h2>
+        <p>Ürün seçmekte kararsızsanız WhatsApp üzerinden bütçenizi ve göndermek istediğiniz kişiyi yazın ona göre en uygun buket önerilsin</p>
+        <div class="hero-actions">
+          <a class="btn light" href="https://wa.me/905330287038?text=Merhaba%20bug%C3%BCn%20%C3%A7i%C3%A7ek%20g%C3%B6ndermek%20istiyorum%20yard%C4%B1mc%C4%B1%20olur%20musunuz" target="_blank" rel="noopener">WhatsApp ile Sipariş Ver</a>
+          <a class="btn gold" href="tel:+905330287038">0533 028 70 38 Ara</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="iletisim">
+    <div class="wrap contact">
+      <div class="contact-card reveal">
+        <h3>İletişim ve sipariş</h3>
+        <p style="margin-top:12px;color:var(--muted);line-height:1.75;font-weight:600">Sipariş için en hızlı yol WhatsApp Telefona basınca direkt arama başlar</p>
+        <div class="info">
+          <a href="https://wa.me/905330287038?text=Merhaba%20Aynur%20%C3%87i%C3%A7ek%C3%A7ilik%20sipari%C5%9F%20vermek%20istiyorum" target="_blank">WhatsApp 0533 028 70 38</a>
+          <a href="tel:+905330287038">Telefon 0533 028 70 38</a>
+          <div>Çalışma saatleri ve teslimat bilgisi WhatsApp üzerinden netleşir</div>
+        </div>
+      </div>
+      <iframe class="map reveal" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%C3%87i%C3%A7ek%C3%A7i&output=embed" title="Aynur Çiçekçilik harita"></iframe>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <b>Aynur Çiçekçilik</b>
+      <p>Premium çiçek siparişi  WhatsApp üzerinden hızlı iletişim</p>
+    </div>
+  </footer>
+
+  <div class="sticky">
+    <a href="https://wa.me/905330287038?text=Merhaba%20%C3%A7i%C3%A7ek%20sipari%C5%9Fi%20vermek%20istiyorum" target="_blank" rel="noopener" aria-label="WhatsApp">WP</a>
+    <a class="call" href="tel:+905330287038" aria-label="Ara">☎</a>
+  </div>
+
+  <script>
+    const nav = document.getElementById('nav');
+    let lastY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if(y > lastY && y > 130) nav.classList.add('hide');
+      else nav.classList.remove('hide');
+      lastY = y;
+    }, {passive:true});
+
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+    }, {threshold:.14});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    document.addEventListener('mousemove', e=>{
+      if(innerWidth < 900) return;
+      const x = (e.clientX / innerWidth - .5) * 14;
+      const y = (e.clientY / innerHeight - .5) * 14;
+      const card = document.querySelector('.hero-card');
+      if(card) card.style.transform = `translate(${x * .35}px, ${y * .35}px)`;
+    });
+  </script>
+</body>
+</html>
